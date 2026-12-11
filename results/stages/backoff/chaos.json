@@ -1,0 +1,84 @@
+{
+  "slo": {
+    "ttft_p95_ms": 800.0,
+    "availability": 0.99
+  },
+  "scenarios": {
+    "errors": {
+      "requests": 69,
+      "success_rate": 0.7681,
+      "good_rate": 0.7681,
+      "ttft_ms": {
+        "p50": 123.1,
+        "p95": 155.0,
+        "p99": 159.0
+      },
+      "tpot_ms": {
+        "p50": 8.31,
+        "p95": 8.43
+      },
+      "status_codes": {
+        "200": 53,
+        "503": 16
+      },
+      "fallback_share": 0.0,
+      "mean_attempts": 1.0,
+      "provider_calls": 69,
+      "amplification": 1.0,
+      "description": "provider answers 503 to 20% of calls"
+    },
+    "outage": {
+      "requests": 69,
+      "success_rate": 0.0,
+      "good_rate": 0.0,
+      "ttft_ms": {
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "tpot_ms": {
+        "p50": null,
+        "p95": null
+      },
+      "status_codes": {
+        "503": 69
+      },
+      "fallback_share": 0.0,
+      "mean_attempts": 1.0,
+      "provider_calls": 69,
+      "amplification": 1.0,
+      "description": "main-large fully down"
+    },
+    "ratelimit": {
+      "requests": 81,
+      "success_rate": 0.8519,
+      "good_rate": 0.8519,
+      "ttft_ms": {
+        "p50": 121.6,
+        "p95": 180.3,
+        "p99": 269.5
+      },
+      "tpot_ms": {
+        "p50": 8.33,
+        "p95": 8.41
+      },
+      "status_codes": {
+        "200": 69,
+        "429": 12
+      },
+      "fallback_share": 0.0,
+      "mean_attempts": 1.0,
+      "provider_calls": 81,
+      "amplification": 1.0,
+      "description": "provider ITPM cut to 15k per key (429 + retry-after)"
+    }
+  },
+  "meta": {
+    "scenario": "chaos",
+    "seed": 25,
+    "policy_sha256": "a8282668760d0eea014074c05467610b2336fbcefb44f98ce7a0db49b850d766",
+    "python": "3.14.4",
+    "machine": "x86_64",
+    "finished_at": "2026-12-11T17:51:43+0700"
+  }
+}

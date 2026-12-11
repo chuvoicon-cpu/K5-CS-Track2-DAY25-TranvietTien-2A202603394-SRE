@@ -1,0 +1,40 @@
+{
+  "slo": {
+    "ttft_p95_ms": 800.0,
+    "availability": 0.99
+  },
+  "scenarios": {
+    "ratelimit": {
+      "requests": 81,
+      "success_rate": 0.8148,
+      "good_rate": 0.7778,
+      "ttft_ms": {
+        "p50": 124.7,
+        "p95": 337.4,
+        "p99": 2073.3
+      },
+      "tpot_ms": {
+        "p50": 8.32,
+        "p95": 8.42
+      },
+      "status_codes": {
+        "200": 66,
+        "429": 2,
+        "503": 13
+      },
+      "fallback_share": 0.0303,
+      "mean_attempts": 0.975,
+      "provider_calls": 79,
+      "amplification": 0.975,
+      "description": "provider ITPM cut to 15k per key (429 + retry-after)"
+    }
+  },
+  "meta": {
+    "scenario": "chaos",
+    "seed": 25,
+    "policy_sha256": "7dae3ef8bf16f08fb1287614119283d82b0b172a05b912fe9ba857a4a5094cb1",
+    "python": "3.14.4",
+    "machine": "x86_64",
+    "finished_at": "2026-12-11T17:51:11+0700"
+  }
+}
